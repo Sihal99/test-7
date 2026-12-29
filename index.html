@@ -1,0 +1,703 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAVORELL — Timeless Elegance</title>
+<style>
+:root{
+ --gold:#c8a875;--gold2:#e5d1ad;--ivory:#f7f3ec;--cream:#eee7dc;
+ --ink:#292722;--muted:#888176;--white:#fff;--green:#52765d;
+ --red:#a44e45;--line:#e9e3d9;--shadow:0 12px 40px #2927220c;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ivory);color:var(--ink);
+ font-family:Arial,Helvetica,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+button:disabled{opacity:.45;cursor:not-allowed}
+.brand{font-family:Georgia,serif;letter-spacing:5px}
+.btn{border:0;background:var(--ink);color:white;padding:12px 18px}
+.btn.gold{background:var(--gold);color:#211f1b}
+.btn.light{background:white;color:var(--ink);border:1px solid var(--line)}
+.btn.danger{background:#f6e8e5;color:var(--red)}
+.btn.small{padding:8px 12px;font-size:12px}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);
+ background:white;color:var(--ink);outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+label{display:block;font-size:12px;color:var(--muted);margin:12px 0 6px}
+textarea{min-height:85px;resize:vertical}
+.topbar{height:72px;background:#292722;color:white;display:flex;
+ align-items:center;justify-content:space-between;padding:0 6%;
+ position:relative;z-index:3}
+.topbar .brand{font:24px Georgia,serif;letter-spacing:6px;color:var(--gold2)}
+.toplinks{display:flex;align-items:center;gap:24px;font-size:13px}
+.toplinks a:hover{color:var(--gold2)}
+.hero-video{height:min(64vw,540px);min-height:300px;position:relative;
+ background:#24211e;overflow:hidden}
+.hero-video video{width:100%;height:100%;object-fit:cover;display:block}
+.video-placeholder{height:100%;display:grid;place-items:center;text-align:center;
+ color:white;background:linear-gradient(120deg,#292722,#74634b)}
+.video-caption{position:absolute;left:8%;bottom:12%;color:white;
+ text-shadow:0 2px 15px #0008;pointer-events:none}
+.video-caption .brand{font-size:13px;color:var(--gold2)}
+.video-caption h1{font:clamp(34px,6vw,68px) Georgia,serif;
+ font-weight:normal;margin:12px 0}
+.video-caption p{letter-spacing:2px;font-size:11px}
+.intro{text-align:center;padding:55px 20px 35px}
+.eyebrow{font-size:10px;letter-spacing:4px;color:#9b8059;text-transform:uppercase}
+h1,h2,h3{font-family:Georgia,serif;font-weight:normal}
+.intro h2{font-size:36px;margin:12px}
+.intro p{color:var(--muted);font-size:14px}
+.store-section{max-width:1250px;margin:auto;padding:25px 24px 75px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 25px}
+.toolbar input{max-width:350px}
+.toolbar select{max-width:200px}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.product{background:white;padding:10px;transition:.2s}
+.product:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.product img{width:100%;height:260px;object-fit:cover;background:var(--cream)}
+.product h3{font-size:19px;margin:13px 4px 5px}
+.product p{font-size:12px;color:var(--muted);margin:5px}
+.product .price{font-weight:bold;margin:12px 5px}
+.product button{width:100%}
+.tag{font-size:10px;color:#9b8059;letter-spacing:2px;text-transform:uppercase}
+.story{background:#eae1d4;text-align:center;padding:65px 20px}
+.story p{max-width:650px;margin:15px auto;line-height:1.8;color:#70675d}
+footer{background:var(--ink);color:#eee6da;text-align:center;padding:38px 15px}
+footer .brand{font-size:23px;color:var(--gold2)}
+footer a{color:var(--gold2);margin:0 8px;font-size:12px}
+.hidden{display:none!important}
+
+/* Owner dashboard */
+.admin{min-height:100vh;background:#f5f3ef;display:flex}
+.sidebar{width:245px;background:#292722;color:#eee8de;
+ padding:25px 15px;flex-shrink:0;display:flex;flex-direction:column}
+.sidebar .brand{font-size:21px;color:var(--gold2);padding:5px 12px 30px}
+.side-label{font-size:9px;letter-spacing:2px;color:#938a7c;padding:18px 12px 8px}
+.side-link{border:0;background:transparent;color:#d7d0c5;text-align:left;
+ padding:12px;border-radius:5px;margin:2px 0;font-size:13px;width:100%}
+.side-link:hover,.side-link.active{background:#454036;color:var(--gold2)}
+.side-bottom{margin-top:auto}
+.admin-main{flex:1;min-width:0}
+.admin-top{height:72px;background:white;border-bottom:1px solid var(--line);
+ display:flex;align-items:center;justify-content:space-between;padding:0 30px}
+.admin-top small{color:var(--muted)}
+.admin-content{max-width:1500px;margin:auto;padding:30px}
+.page-head{display:flex;justify-content:space-between;align-items:center;
+ gap:15px;flex-wrap:wrap;margin-bottom:25px}
+.page-head h1{font-size:30px;margin:0 0 5px}
+.page-head p{font-size:12px;color:var(--muted);margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.stat,.box{background:white;border:1px solid var(--line);padding:20px}
+.stat span{font-size:11px;color:var(--muted)}
+.stat strong{display:block;font:26px Georgia,serif;margin:13px 0 5px}
+.stat small{font-size:11px;color:var(--muted)}
+.admin-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-top:18px}
+.box h3{font-size:20px;margin:0 0 17px}
+.box-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th{text-align:left;color:var(--muted);font-weight:normal;background:#faf9f7}
+td,th{padding:13px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.table-wrap{overflow-x:auto}
+.status{display:inline-block;padding:6px 9px;border-radius:20px;
+ font-size:10px;background:#f1eee8;white-space:nowrap}
+.status.green{background:#e7f0e8;color:var(--green)}
+.status.red{background:#f6e8e5;color:var(--red)}
+.status.gold{background:#f5efdf;color:#927343}
+.action-row{display:flex;gap:5px;flex-wrap:wrap}
+.action{border:1px solid var(--line);background:white;padding:7px 9px;font-size:11px}
+.action:hover{border-color:var(--gold)}
+.searchbar{max-width:330px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 15px}
+.form-grid .full{grid-column:1/-1}
+.empty{text-align:center;padding:35px;color:var(--muted);font-size:13px}
+.bar-row{display:grid;grid-template-columns:95px 1fr 90px;gap:10px;
+ align-items:center;font-size:11px;margin:16px 0}
+.bar{height:9px;background:#eee9e0;border-radius:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold)}
+.low-stock{color:var(--red)}
+.modal-bg{position:fixed;inset:0;background:#171511a8;z-index:10;
+ display:none;align-items:center;justify-content:center;padding:15px}
+.modal{width:100%;max-width:650px;max-height:92vh;overflow:auto;
+ background:var(--ivory);padding:25px;position:relative}
+.modal h2{margin:0 0 15px}
+.modal-close{position:absolute;right:15px;top:12px;border:0;
+ background:none;font-size:25px}
+.toast{position:fixed;right:20px;bottom:20px;background:#292722;
+ color:white;padding:14px 18px;z-index:20;box-shadow:var(--shadow);
+ font-size:13px;display:none}
+.login-screen{min-height:100vh;display:grid;place-items:center;padding:20px;
+ background:linear-gradient(130deg,#292722,#6b5b45)}
+.login-card{background:var(--ivory);padding:35px;width:100%;max-width:400px}
+.login-card .brand{text-align:center;font-size:24px;margin-bottom:8px}
+.login-card h2{text-align:center;font-size:23px}
+.member-card{max-width:420px;padding:25px;border-radius:12px;
+ background:linear-gradient(130deg,#f4eee4,#d6bd99,#b59b75);
+ color:#292722;box-shadow:var(--shadow);margin:15px 0}
+.member-card .brand{font-size:20px}
+.member-card .tier{font-size:10px;letter-spacing:3px;margin-top:20px}
+.member-card .member-name{font:25px Georgia,serif;margin:8px 0 20px}
+@media(max-width:950px){
+ .products{grid-template-columns:repeat(3,1fr)}
+ .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:700px){
+ .topbar{padding:0 15px}.toplinks{gap:10px;font-size:11px}
+ .products{grid-template-columns:repeat(2,1fr)}
+ .product img{height:190px}
+ .admin{display:block}
+ .sidebar{width:100%;padding:12px;display:block}
+ .sidebar .brand{padding:8px}
+ .side-label,.side-bottom{display:none}
+ .sidebar nav{display:flex;overflow-x:auto}
+ .side-link{width:auto;white-space:nowrap}
+ .admin-top{padding:0 15px}
+ .admin-content{padding:18px 12px}
+ .admin-grid{grid-template-columns:1fr}
+ .stats{gap:8px}
+ .stat{padding:13px}
+ .stat strong{font-size:20px}
+ .form-grid{grid-template-columns:1fr}
+ .form-grid .full{grid-column:auto}
+}
+</style>
+</head>
+<body>
+
+<div id="storefront">
+<header class="topbar">
+ <div class="brand">NAVORELL</div>
+ <nav class="toplinks">
+  <a href="#collection">Collection</a>
+  <a href="#story">Our Story</a>
+  <a href="#" onclick="account();return false">My Account</a>
+  <a href="#" onclick="cartView();return false">Bag (<span id="bagCount">0</span>)</a>
+ </nav>
+</header>
+
+<section class="hero-video">
+ <div id="videoDisplay" class="video-placeholder">
+  <div><div class="brand">NAVORELL</div><p>YOUR BRAND FILM WILL APPEAR HERE</p></div>
+ </div>
+ <div class="video-caption">
+  <div class="brand">NAVORELL · FINE DETAILS</div>
+  <h1>Elegance that<br>stays with you.</h1>
+  <p>WEAR WHAT MAKES YOU FEEL TIMELESS</p>
+  <a href="#collection"><button class="btn gold">Discover the Collection</button></a>
+ </div>
+</section>
+
+<div class="intro" id="collection">
+ <div class="eyebrow">The NAVORELL Collection</div>
+ <h2>Made to Feel Timeless.</h2>
+ <p>Thoughtful details. Beautiful pieces. Your own signature.</p>
+</div>
+
+<main class="store-section">
+ <div class="toolbar">
+  <input id="productSearch" placeholder="Search jewellery..." oninput="renderStore()">
+  <select id="categoryFilter" onchange="renderStore()">
+   <option value="All">All Collections</option>
+   <option>Rings</option><option>Necklaces</option><option>Bracelets</option>
+  </select>
+ </div>
+ <div class="products" id="productGrid"></div>
+</main>
+
+<section class="story" id="story">
+ <div class="eyebrow">Our Philosophy</div>
+ <h2>Wear What Makes You Feel Timeless.</h2>
+ <p>NAVORELL is about expressing your individuality through thoughtful
+ jewellery, understated beauty and timeless elegance. Find the pieces
+ that feel like you.</p>
+</section>
+<footer>
+ <div class="brand">NAVORELL</div>
+ <p>Wear What Makes You Feel Timeless.</p>
+ <div id="socials"></div>
+ <p id="contactEmail"></p>
+ <small>© NAVORELL · All rights reserved</small>
+</footer>
+</div>
+
+<div id="adminRoot" class="hidden"></div>
+<div id="modalBg" class="modal-bg" onclick="if(event.target===this)closeModal()">
+ <div class="modal"><button class="modal-close" onclick="closeModal()">×</button>
+ <div id="modalBody"></div></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const KEY="navorell_professional_demo";
+const OWNER_PASSWORD="12345sihal"; // DEMO ONLY. Move authentication to a secure backend before launch.
+
+const seed=[
+ {id:1,name:"Golden Elegance Ring",sku:"NAV-R001",category:"Rings",price:4500,stock:10,low:3,description:"A delicate piece for everyday elegance.",image:"https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=700",visible:true,new:true},
+ {id:2,name:"Classic Pearl Necklace",sku:"NAV-N001",category:"Necklaces",price:6200,stock:8,low:3,description:"A timeless necklace with a graceful finish.",image:"https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=700",visible:true,new:true},
+ {id:3,name:"Golden Charm Bracelet",sku:"NAV-B001",category:"Bracelets",price:3900,stock:12,low:3,description:"A refined detail for every occasion.",image:"https://images.unsplash.com/photo-1611591437281-460bfbe1220a?w=700",visible:true,new:false},
+ {id:4,name:"Minimalist Silver Ring",sku:"NAV-R002",category:"Rings",price:3500,stock:7,low:3,description:"Simple, elegant and effortlessly beautiful.",image:"https://images.unsplash.com/photo-1603561596112-0a132b757442?w=700",visible:true,new:true}
+];
+const defaults={
+ products:seed,orders:[],customers:[],movements:[],
+ settings:{whatsapp:"",email:"sihaljayawickrema@gmail.com",
+ instagram:"",facebook:"",tiktok:"",youtube:"",video:"",
+ bankName:"",accountName:"",accountNumber:"",branch:"",
+ tagline:"Wear What Makes You Feel Timeless."},
+ nextOrder:1001
+};
+function load(){
+ try{
+  const x=JSON.parse(localStorage.getItem(KEY));
+  if(x&&Array.isArray(x.products)&&Array.isArray(x.orders))return x;
+ }catch(e){}
+ return structuredClone(defaults);
+}
+let db=load(),bag=[],customer=null,adminPage="overview";
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function cash(n){return "LKR "+Number(n||0).toLocaleString("en-US")}
+function toast(s){let e=document.getElementById("toast");e.textContent=s;e.style.display="block";setTimeout(()=>e.style.display="none",2600)}
+function modal(html){document.getElementById("modalBody").innerHTML=html;document.getElementById("modalBg").style.display="flex"}
+function closeModal(){document.getElementById("modalBg").style.display="none"}
+function tier(points){return points>=1000?"Diamond":points>=500?"Platinum":"Gold"}
+
+function renderStore(){
+ let q=(document.getElementById("productSearch")?.value||"").toLowerCase();
+ let c=document.getElementById("categoryFilter")?.value||"All";
+ let products=db.products.filter(p=>p.visible&&p.stock>0&&
+  (c==="All"||p.category===c)&&
+  (p.name.toLowerCase().includes(q)||p.sku.toLowerCase().includes(q)));
+ document.getElementById("productGrid").innerHTML=products.length?products.map(p=>`
+ <article class="product">
+  <img src="${esc(p.image)}" alt="${esc(p.name)}"
+  onerror="this.src='https://placehold.co/600x600/F4EEE4/292522?text=NAVORELL'">
+  <div class="tag">${esc(p.category)} · ${esc(p.sku)}</div>
+  <h3>${esc(p.name)}</h3><p>${esc(p.description)}</p>
+  <div class="price">${cash(p.price)}</div>
+  <button class="btn gold" onclick="addBag(${p.id})">Add to Bag</button>
+ </article>`).join(""):'<div class="empty">No matching pieces available.</div>';
+}
+function addBag(id){
+ let p=db.products.find(x=>x.id===id),i=bag.find(x=>x.id===id);
+ if(!p||p.stock<=0)return toast("Currently out of stock.");
+ if(i&&i.qty>=p.stock)return toast("Stock limit reached.");
+ if(i)i.qty++;else bag.push({id,qty:1});
+ bagCount();toast("Added to your bag.");
+}
+function bagCount(){document.getElementById("bagCount").textContent=bag.reduce((s,x)=>s+x.qty,0)}
+function cartView(){
+ let total=bag.reduce((s,x)=>s+db.products.find(p=>p.id===x.id).price*x.qty,0);
+ modal(`<h2>Your Shopping Bag</h2>${bag.length?bag.map(x=>{
+ let p=db.products.find(y=>y.id===x.id);
+ return `<div class="box" style="margin:8px 0"><b>${esc(p.name)}</b>
+ ${cash(p.price)} × ${x.qty}
+ <button class="action" onclick="bagQty(${x.id},-1)">−</button>
+ <button class="action" onclick="bagQty(${x.id},1)">+</button>
+ <button class="action" onclick="bag=bag.filter(y=>y.id!==${x.id});cartView();bagCount()">Remove</button></div>`
+ }).join(""):'<p>Your bag is empty.</p>'}
+ <h3>Total: ${cash(total)}</h3>
+ <button class="btn gold" onclick="checkout()" ${bag.length?"":"disabled"}>Continue to Checkout</button>`);
+}
+function bagQty(id,n){let x=bag.find(y=>y.id===id),p=db.products.find(y=>y.id===id);if(!x)return;
+ if(n>0&&x.qty>=p.stock)return toast("Stock limit reached.");
+ x.qty+=n;if(x.qty<=0)bag=bag.filter(y=>y.id!==id);bagCount();cartView()}
+
+function account(){
+ if(customer){customerPage();return}
+ modal(`<h2>My NAVORELL Account</h2>
+ <div class="form-grid">
+ <div><label>Email</label><input id="accEmail" type="email"></div>
+ <div><label>Password</label><input id="accPassword" type="password"></div>
+ </div>
+ <div class="action-row" style="margin-top:15px">
+ <button class="btn" onclick="signIn()">Sign In</button>
+ <button class="btn light" onclick="register()">Create Account</button>
+ </div><p class="small">Demo accounts are stored only in this browser. Do not use real passwords.</p>`);
+}
+function register(){
+ let email=document.getElementById("accEmail").value.trim().toLowerCase();
+ let password=document.getElementById("accPassword").value;
+ if(!email||password.length<6)return toast("Enter an email and password of at least 6 characters.");
+ if(db.customers.some(x=>x.email===email))return toast("Account already exists.");
+ let c={id:Date.now(),email,password,name:email.split("@")[0],phone:"",points:0};
+ db.customers.push(c);customer=c;save();customerPage();
+}
+function signIn(){
+ let e=document.getElementById("accEmail").value.trim().toLowerCase();
+ let p=document.getElementById("accPassword").value;
+ customer=db.customers.find(x=>x.email===e&&x.password===p);
+ if(!customer)return toast("Incorrect login details.");
+ customerPage();
+}
+function customerPage(){
+ let orders=db.orders.filter(x=>x.customerId===customer.id);
+ modal(`<h2>Welcome, ${esc(customer.name)}</h2>
+ <div class="member-card"><div class="brand">NAVORELL</div>
+ <div class="tier">${tier(customer.points)} MEMBER</div>
+ <div class="member-name">${esc(customer.name)}</div>
+ <b>${customer.points} REWARD POINTS</b><p class="small">Wear What Makes You Feel Timeless.</p></div>
+ <h3>My Orders</h3>
+ ${orders.length?orders.map(o=>`<div class="box">Order #${o.id} · ${cash(o.total)}<br>
+ ${esc(o.status)} · ${o.paid?"Payment verified":"Awaiting payment verification"}</div>`).join(""):"<p>No orders yet.</p>"}
+ <button class="btn light" onclick="customer=null;closeModal()">Sign Out</button>`);
+}
+function checkout(){
+ if(!customer){account();return}
+ if(!bag.length)return;
+ let total=bag.reduce((s,x)=>s+db.products.find(p=>p.id===x.id).price*x.qty,0);
+ modal(`<h2>Checkout</h2>
+ <form onsubmit="placeOrder(event)">
+ <label>Full Name</label><input id="coName" required value="${esc(customer.name)}">
+ <label>Phone Number</label><input id="coPhone" required>
+ <label>Email</label><input id="coEmail" type="email" required value="${esc(customer.email)}">
+ <label>Delivery Address</label><textarea id="coAddress" required></textarea>
+ <div class="form-grid"><div><label>City</label><input id="coCity" required></div>
+ <div><label>Postal Code</label><input id="coPostal" required></div></div>
+ <div class="box"><b>Bank Transfer</b><p class="small">Contact NAVORELL through WhatsApp for bank details. Your payment is pending until the owner verifies receipt.</p></div>
+ <h3>Order total: ${cash(total)}</h3><button class="btn gold">Place Order</button>
+ </form>`);
+}
+function placeOrder(e){
+ e.preventDefault();
+ for(let x of bag){let p=db.products.find(y=>y.id===x.id);if(!p||p.stock<x.qty)return toast("Stock changed. Please review your bag.");}
+ let items=bag.map(x=>({...x}));
+ let total=items.reduce((s,x)=>s+db.products.find(p=>p.id===x.id).price*x.qty,0);
+ let o={id:db.nextOrder++,customerId:customer.id,name:document.getElementById("coName").value,
+ phone:document.getElementById("coPhone").value,email:document.getElementById("coEmail").value,
+ address:document.getElementById("coAddress").value,city:document.getElementById("coCity").value,
+ postal:document.getElementById("coPostal").value,items,total,status:"Pending Payment",
+ paid:false,date:new Date().toISOString()};
+ items.forEach(x=>{let p=db.products.find(y=>y.id===x.id);p.stock-=x.qty;
+ db.movements.push({date:new Date().toISOString(),sku:p.sku,change:-x.qty,reason:"Order #"+o.id})});
+ db.orders.push(o);bag=[];save();bagCount();renderStore();closeModal();
+ let msg=`Hello NAVORELL. I placed order #${o.id}. Total ${cash(total)}. Please send bank transfer details.`;
+ let phone=db.settings.whatsapp.replace(/\D/g,"");
+ if(phone)window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(msg),"_blank");
+ modal(`<h2>Thank you for your order.</h2><p>Order #${o.id} has been received.</p><p>Payment is awaiting verification.</p>`);
+}
+
+/* OWNER LOGIN: open by adding #owner to the site address.
+   This password check is only a prototype, not real security. */
+function ownerLoginPage(){
+ document.getElementById("storefront").classList.add("hidden");
+ document.getElementById("adminRoot").classList.remove("hidden");
+ document.getElementById("adminRoot").innerHTML=`
+ <div class="login-screen"><div class="login-card">
+ <div class="brand">NAVORELL</div><h2>Owner Access</h2>
+ <p class="small" style="text-align:center">Business management portal</p>
+ <label>Owner password</label><input id="ownerPass" type="password" autofocus>
+ <button class="btn gold" style="width:100%;margin-top:16px" onclick="ownerLogin()">Sign In</button>
+ <p class="small">Authorised access only.</p>
+ </div></div>`;
+ document.getElementById("ownerPass").addEventListener("keydown",e=>{if(e.key==="Enter")ownerLogin()});
+}
+function ownerLogin(){
+ if(document.getElementById("ownerPass").value!==OWNER_PASSWORD)return toast("Incorrect password.");
+ renderAdmin();
+}
+function renderAdmin(){
+ document.getElementById("adminRoot").innerHTML=`
+ <div class="admin">
+ <aside class="sidebar">
+  <div class="brand">NAVORELL</div>
+  <div class="side-label">BUSINESS MANAGEMENT</div>
+  <nav>
+   ${nav("overview","▦","Overview")}
+   ${nav("orders","▤","Orders")}
+   ${nav("products","◇","Products")}
+   ${nav("inventory","▥","Inventory")}
+   ${nav("customers","♙","Customers")}
+   ${nav("reports","▧","Reports")}
+   ${nav("loyalty","✧","Membership")}
+   ${nav("settings","⚙","Settings")}
+  </nav>
+  <div class="side-bottom"><button class="side-link" onclick="exitAdmin()">↩ Exit Dashboard</button></div>
+ </aside>
+ <main class="admin-main">
+  <header class="admin-top"><div><b>Owner Control Centre</b><br><small>NAVORELL Business Management</small></div>
+  <small id="today"></small></header>
+  <div class="admin-content" id="adminContent"></div>
+ </main></div>`;
+ document.getElementById("today").textContent=new Date().toLocaleDateString();
+ go("overview");
+}
+function nav(id,icon,label){return `<button class="side-link" id="nav_${id}" onclick="go('${id}')">${icon} &nbsp; ${label}</button>`}
+function go(page){
+ adminPage=page;
+ document.querySelectorAll(".side-link").forEach(x=>x.classList.remove("active"));
+ document.getElementById("nav_"+page)?.classList.add("active");
+ let area=document.getElementById("adminContent");
+ if(!area)return;
+ const pages={overview,orders:ordersPage,products:productsPage,inventory:inventoryPage,
+ customers:customersPage,reports:reportsPage,loyalty:loyaltyPage,settings:settingsPage};
+ area.innerHTML=pages[page]();
+}
+
+/* Dashboard overview */
+function overview(){
+ let revenue=db.orders.filter(o=>o.paid).reduce((s,o)=>s+o.total,0);
+ let pending=db.orders.filter(o=>!o.paid).length;
+ let low=db.products.filter(p=>p.stock<=p.low);
+ let recent=[...db.orders].reverse().slice(0,6);
+ return `<div class="page-head"><div><h1>Overview</h1><p>Your business at a glance.</p></div>
+ <button class="btn gold" onclick="go('products')">+ Add Product</button></div>
+ <div class="stats">
+ ${stat("Verified Revenue",cash(revenue),"Confirmed payments only")}
+ ${stat("Total Orders",db.orders.length,"All customer orders")}
+ ${stat("Awaiting Payment",pending,"Orders not yet verified")}
+ ${stat("Registered Customers",db.customers.length,"Customer accounts")}
+ </div>
+ <div class="admin-grid">
+ <div class="box"><div class="box-head"><h3>Recent Orders</h3><button class="action" onclick="go('orders')">View all</button></div>
+ ${recent.length?tableOrders(recent):'<div class="empty">No orders have been received yet.</div>'}</div>
+ <div class="box"><h3>Inventory Alerts</h3>
+ ${low.length?low.map(p=>`<div class="bar-row"><span>${esc(p.name)}</span>
+ <span class="bar"><i style="width:${Math.min(100,p.stock/Math.max(p.low,1)*100)}%"></i></span>
+ <b class="low-stock">${p.stock} left</b></div>`).join(""):'<div class="empty">All stock levels look good.</div>'}
+ <button class="btn light small" onclick="go('inventory')">Manage inventory</button></div>
+ </div>`;
+}
+function stat(label,value,sub){return `<div class="stat"><span>${label}</span><strong>${value}</strong><small>${sub}</small></div>`}
+function tableOrders(list){return `<div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Total</th><th>Status</th><th></th></tr></thead><tbody>
+ ${list.map(o=>`<tr><td>#${o.id}</td><td>${esc(o.name)}</td><td>${cash(o.total)}</td>
+ <td>${badge(o.status,o.paid)}</td><td><button class="action" onclick="orderDetail(${o.id})">Open</button></td></tr>`).join("")}
+ </tbody></table></div>`}
+function badge(status,paid){return `<span class="status ${paid?"green":status==="Cancelled"?"red":"gold"}">${esc(status)}</span>`}
+
+/* Orders */
+function ordersPage(){
+ return `<div class="page-head"><div><h1>Orders</h1><p>Review, process and manage customer purchases.</p></div>
+ <input class="searchbar" placeholder="Search order or customer..." oninput="filterOrders(this.value)"></div>
+ <div class="box" id="orderTable">${tableOrders([...db.orders].reverse())}</div>`;
+}
+function filterOrders(q){
+ let list=[...db.orders].reverse().filter(o=>String(o.id).includes(q)||o.name.toLowerCase().includes(q.toLowerCase())||o.phone.includes(q));
+ document.getElementById("orderTable").innerHTML=tableOrders(list);
+}
+function orderDetail(id){
+ let o=db.orders.find(x=>x.id===id);if(!o)return;
+ modal(`<h2>Order #${o.id}</h2><p>${badge(o.status,o.paid)} ${o.paid?"Payment verified":"Payment not verified"}</p>
+ <div class="box"><b>Customer details</b><p>${esc(o.name)}<br>${esc(o.phone)}<br>${esc(o.email)}<br>${esc(o.address)}, ${esc(o.city)} ${esc(o.postal)}</p></div>
+ <h3>Order items</h3>${o.items.map(i=>{let p=db.products.find(x=>x.id===i.id);return `<div class="box">${esc(p?.name||"Product")} × ${i.qty}</div>`}).join("")}
+ <h3>Total: ${cash(o.total)}</h3>
+ <label>Update order status</label><select id="orderStatus">${["Pending Payment","Processing","Shipped","Completed","Cancelled"].map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}</select>
+ <div class="action-row" style="margin-top:15px">
+ <button class="btn gold" onclick="saveOrderStatus(${o.id})">Save Status</button>
+ <button class="btn light" onclick="verifyOrder(${o.id})">Verify Bank Payment</button>
+ </div><p class="small">Only verify after checking the money has actually arrived in your bank account.</p>`);
+}
+function verifyOrder(id){
+ let o=db.orders.find(x=>x.id===id);if(!o||o.paid)return toast("Payment is already verified.");
+ if(!confirm("Have you confirmed the full amount in your bank account?"))return;
+ o.paid=true;
+ let c=db.customers.find(x=>x.id===o.customerId);
+ if(c)c.points=(c.points||0)+Math.floor(o.total/100);
+ save();closeModal();go("orders");toast("Payment verified.");
+}
+function saveOrderStatus(id){
+ let o=db.orders.find(x=>x.id===id),s=document.getElementById("orderStatus").value;
+ if(s==="Completed"&&!o.paid)return toast("Verify payment before completing the order.");
+ if(s==="Cancelled"&&o.status!=="Cancelled"){
+  o.items.forEach(i=>{let p=db.products.find(x=>x.id===i.id);if(p){p.stock+=i.qty;
+   db.movements.push({date:new Date().toISOString(),sku:p.sku,change:i.qty,reason:"Cancelled order #"+id})}});
+ }
+ o.status=s;save();closeModal();go("orders");toast("Order updated.");
+}
+
+/* Products */
+function productsPage(){
+ return `<div class="page-head"><div><h1>Products</h1><p>Manage your catalogue and product presentation.</p></div>
+ <button class="btn gold" onclick="productForm()">+ Add Product</button></div>
+ <div class="box"><div class="table-wrap"><table><thead><tr><th>Product</th><th>SKU</th><th>Category</th><th>Price</th><th>Stock</th><th>Visibility</th><th>Actions</th></tr></thead><tbody>
+ ${db.products.map(p=>`<tr><td><b>${esc(p.name)}</b></td><td>${esc(p.sku)}</td><td>${esc(p.category)}</td>
+ <td>${cash(p.price)}</td><td>${p.stock}</td><td>${p.visible?'<span class="status green">Visible</span>':'<span class="status red">Hidden</span>'}</td>
+ <td><div class="action-row"><button class="action" onclick="productForm(${p.id})">Edit</button>
+ <button class="action" onclick="toggleProduct(${p.id})">${p.visible?"Hide":"Show"}</button>
+ <button class="action" onclick="deleteProduct(${p.id})">Delete</button></div></td></tr>`).join("")}
+ </tbody></table></div></div>`;
+}
+function productForm(id){
+ let p=id?db.products.find(x=>x.id===id):{name:"",sku:"",category:"Rings",price:"",stock:0,low:3,description:"",image:"",visible:true,new:false};
+ modal(`<h2>${id?"Edit Product":"Create Product"}</h2>
+ <form onsubmit="saveProduct(event,${id||"null"})">
+ <div class="form-grid">
+ <div><label>Product Name</label><input id="fName" required value="${esc(p.name)}"></div>
+ <div><label>SKU / Product Code</label><input id="fSku" required value="${esc(p.sku)}"></div>
+ <div><label>Category</label><select id="fCategory">${["Rings","Necklaces","Bracelets"].map(x=>`<option ${p.category===x?"selected":""}>${x}</option>`).join("")}</select></div>
+ <div><label>Price (LKR)</label><input id="fPrice" type="number" min="0" required value="${p.price}"></div>
+ <div><label>Stock Quantity</label><input id="fStock" type="number" min="0" required value="${p.stock}"></div>
+ <div><label>Low Stock Alert Level</label><input id="fLow" type="number" min="0" value="${p.low||3}"></div>
+ <div class="full"><label>Product Image URL</label><input id="fImage" value="${esc(p.image)}" required></div>
+ <div class="full"><label>Description</label><textarea id="fDesc">${esc(p.description)}</textarea></div>
+ <div><label><input id="fNew" type="checkbox" style="width:auto" ${p.new?"checked":""}> New Arrival</label></div>
+ <div><label><input id="fVisible" type="checkbox" style="width:auto" ${p.visible?"checked":""}> Visible in Store</label></div>
+ </div><button class="btn gold" style="margin-top:15px">Save Product</button></form>`);
+}
+function saveProduct(e,id){
+ e.preventDefault();
+ let data={name:fName.value.trim(),sku:fSku.value.trim(),category:fCategory.value,
+ price:Number(fPrice.value),stock:Number(fStock.value),low:Number(fLow.value),
+ image:fImage.value.trim(),description:fDesc.value.trim(),new:fNew.checked,visible:fVisible.checked};
+ if(data.price<0||data.stock<0)return toast("Enter valid price and stock.");
+ if(db.products.some(p=>p.sku.toLowerCase()===data.sku.toLowerCase()&&p.id!==id))return toast("That SKU already exists.");
+ if(id){
+  let p=db.products.find(x=>x.id===id);
+  if(p.stock!==data.stock)db.movements.push({date:new Date().toISOString(),sku:p.sku,change:data.stock-p.stock,reason:"Product edit"});
+  Object.assign(p,data);
+ }else db.products.push({id:Date.now(),...data});
+ save();closeModal();go("products");renderStore();toast("Product saved.");
+}
+function toggleProduct(id){let p=db.products.find(x=>x.id===id);p.visible=!p.visible;save();go("products");renderStore()}
+function deleteProduct(id){if(!confirm("Permanently delete this product?"))return;db.products=db.products.filter(x=>x.id!==id);save();go("products");renderStore()}
+
+/* Inventory */
+function inventoryPage(){
+ return `<div class="page-head"><div><h1>Inventory</h1><p>Track stock levels and record every adjustment.</p></div></div>
+ <div class="stats">${stat("Total Products",db.products.length,"Catalogue items")}
+ ${stat("Units in Stock",db.products.reduce((s,p)=>s+p.stock,0),"Across all products")}
+ ${stat("Low Stock",db.products.filter(p=>p.stock<=p.low).length,"At or below alert level")}
+ ${stat("Stock Movements",db.movements.length,"Recorded adjustments")}</div>
+ <div class="box" style="margin-top:18px"><h3>Stock Control</h3><div class="table-wrap"><table>
+ <thead><tr><th>Product</th><th>SKU</th><th>Available</th><th>Alert At</th><th>Action</th></tr></thead><tbody>
+ ${db.products.map(p=>`<tr><td>${esc(p.name)}</td><td>${esc(p.sku)}</td>
+ <td class="${p.stock<=p.low?"low-stock":""}">${p.stock}</td><td>${p.low}</td>
+ <td><button class="action" onclick="stockAdjust(${p.id})">Adjust Stock</button></td></tr>`).join("")}
+ </tbody></table></div></div>
+ <div class="box" style="margin-top:18px"><h3>Recent Stock Movements</h3>
+ ${db.movements.slice(-15).reverse().map(m=>`<p class="small">${new Date(m.date).toLocaleString()} · ${esc(m.sku)} · ${m.change>0?"+":""}${m.change} · ${esc(m.reason)}</p>`).join("")||'<div class="empty">No stock movements recorded.</div>'}</div>`;
+}
+function stockAdjust(id){
+ let p=db.products.find(x=>x.id===id);
+ modal(`<h2>Adjust Inventory</h2><p>${esc(p.name)} · Current stock: ${p.stock}</p>
+ <label>New stock quantity</label><input id="newStock" type="number" min="0" value="${p.stock}">
+ <label>Reason for adjustment</label><select id="stockReason"><option>New stock received</option><option>Damaged item</option><option>Stock count correction</option><option>Other adjustment</option></select>
+ <button class="btn gold" style="margin-top:15px" onclick="saveStock(${id})">Save Adjustment</button>`);
+}
+function saveStock(id){
+ let p=db.products.find(x=>x.id===id),n=Number(document.getElementById("newStock").value);
+ if(!Number.isInteger(n)||n<0)return toast("Enter a valid stock quantity.");
+ db.movements.push({date:new Date().toISOString(),sku:p.sku,change:n-p.stock,reason:document.getElementById("stockReason").value});
+ p.stock=n;save();closeModal();go("inventory");renderStore();toast("Inventory updated.");
+}
+
+/* Customers */
+function customersPage(){
+ return `<div class="page-head"><div><h1>Customers</h1><p>Customer accounts and loyalty information.</p></div></div>
+ <div class="stats">${stat("Total Customers",db.customers.length,"Registered accounts")}
+ ${stat("Gold",db.customers.filter(c=>tier(c.points||0)==="Gold").length,"Membership")}
+ ${stat("Platinum",db.customers.filter(c=>tier(c.points||0)==="Platinum").length,"Membership")}
+ ${stat("Diamond",db.customers.filter(c=>tier(c.points||0)==="Diamond").length,"Membership")}</div>
+ <div class="box" style="margin-top:18px"><div class="table-wrap"><table>
+ <thead><tr><th>Customer</th><th>Email</th><th>Phone</th><th>Orders</th><th>Points</th><th>Tier</th><th></th></tr></thead><tbody>
+ ${db.customers.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.email)}</td><td>${esc(c.phone||"—")}</td>
+ <td>${db.orders.filter(o=>o.customerId===c.id).length}</td><td>${c.points||0}</td><td>${tier(c.points||0)}</td>
+ <td><button class="action" onclick="customerEdit(${c.id})">Manage</button></td></tr>`).join("")}
+ </tbody></table></div>${db.customers.length?"":'<div class="empty">No customer accounts yet.</div>'}</div>`;
+}
+function customerEdit(id){
+ let c=db.customers.find(x=>x.id===id);
+ modal(`<h2>Customer Profile</h2><p>${esc(c.name)} · ${esc(c.email)}</p>
+ <label>Customer display name</label><input id="custName" value="${esc(c.name)}">
+ <label>Phone</label><input id="custPhone" value="${esc(c.phone||"")}">
+ <label>Reward points</label><input id="custPoints" type="number" min="0" value="${c.points||0}">
+ <button class="btn gold" style="margin-top:15px" onclick="saveCustomer(${id})">Save Customer</button>`);
+}
+function saveCustomer(id){
+ let c=db.customers.find(x=>x.id===id);
+ c.name=custName.value.trim();c.phone=custPhone.value.trim();c.points=Math.max(0,Number(custPoints.value));
+ save();closeModal();go("customers");
+}
+
+/* Reports */
+function reportsPage(){
+ let paid=db.orders.filter(o=>o.paid),total=paid.reduce((s,o)=>s+o.total,0);
+ let byCategory=["Rings","Necklaces","Bracelets"].map(cat=>{
+  let n=db.orders.filter(o=>o.paid).reduce((s,o)=>s+o.items.reduce((z,i)=>{
+   let p=db.products.find(x=>x.id===i.id);return z+(p?.category===cat?i.qty:0)
+  },0),0);return {cat,n};
+ });
+ let max=Math.max(1,...byCategory.map(x=>x.n));
+ return `<div class="page-head"><div><h1>Reports</h1><p>Sales and business performance.</p></div>
+ <button class="btn gold" onclick="exportCSV()">Export Orders CSV</button></div>
+ <div class="stats">${stat("Paid Orders",paid.length,"Verified orders")}${stat("Verified Sales",cash(total),"Paid orders only")}
+ ${stat("Unpaid Orders",db.orders.filter(o=>!o.paid).length,"Awaiting verification")}
+ ${stat("Average Paid Order",paid.length?cash(total/paid.length):cash(0),"Average order value")}</div>
+ <div class="box" style="margin-top:18px"><h3>Units Sold by Category</h3>
+ ${byCategory.map(x=>`<div class="bar-row"><span>${x.cat}</span><span class="bar"><i style="width:${x.n/max*100}%"></i></span><b>${x.n} units</b></div>`).join("")}</div>
+ <p class="small">Revenue includes only orders whose bank payments have been verified.</p>`;
+}
+function exportCSV(){
+ let rows=[["Order ID","Date","Customer","Phone","Email","Total LKR","Payment Verified","Status"],
+ ...db.orders.map(o=>[o.id,o.date,o.name,o.phone,o.email,o.total,o.paid?"Yes":"No",o.status])];
+ let csv=rows.map(r=>r.map(x=>'"'+String(x??"").replace(/"/g,'""')+'"').join(",")).join("\n");
+ let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+ a.download="navorell-orders.csv";a.click();URL.revokeObjectURL(a.href);
+}
+
+/* Membership */
+function loyaltyPage(){
+ return `<div class="page-head"><div><h1>Membership Programme</h1><p>Manage customer loyalty and reward points.</p></div></div>
+ <div class="admin-grid">
+ <div class="box"><h3>Membership Tiers</h3>
+ <div class="member-card"><div class="brand">NAVORELL</div><div class="tier">GOLD MEMBER</div><div class="member-name">Customer Name</div>REWARD MEMBER</div>
+ <p><b>Gold</b> · 0–499 points</p><p><b>Platinum</b> · 500–999 points</p><p><b>Diamond</b> · 1,000+ points</p></div>
+ <div class="box"><h3>Reward Rules</h3><p>Current demo earning rule:</p>
+ <h2>1 point per LKR 100</h2><p class="small">Points are awarded after owner payment verification. These demo rules are not yet configurable.</p>
+ <button class="btn light" onclick="go('customers')">Manage Customer Points</button></div>
+ </div>`;
+}
+
+/* Settings */
+function settingsPage(){
+ let s=db.settings;
+ return `<div class="page-head"><div><h1>Store Settings</h1><p>Manage your brand contact and store information.</p></div></div>
+ <div class="box"><form onsubmit="saveSettings(event)">
+ <div class="form-grid">
+ ${setting("WhatsApp Business Number","whatsapp",s.whatsapp)}
+ ${setting("Business Email","email",s.email)}
+ ${setting("Instagram URL","instagram",s.instagram)}
+ ${setting("Facebook URL","facebook",s.facebook)}
+ ${setting("TikTok URL","tiktok",s.tiktok)}
+ ${setting("YouTube URL","youtube",s.youtube)}
+ ${setting("Marketing Video MP4 URL","video",s.video,true)}
+ <div class="full"><h3 style="margin-top:25px">Bank Transfer Details</h3></div>
+ ${setting("Bank Name","bankName",s.bankName)}
+ ${setting("Account Name","accountName",s.accountName)}
+ ${setting("Account Number","accountNumber",s.accountNumber)}
+ ${setting("Branch","branch",s.branch)}
+ </div><button class="btn gold" style="margin-top:20px">Save Store Settings</button>
+ </form><p class="small">Use a direct video file URL ending in .mp4 for the hero video.</p></div>`;
+}
+function setting(label,key,value,full=false){return `<div class="${full?"full":""}"><label>${label}</label><input id="s_${key}" value="${esc(value||"")}"></div>`}
+function saveSettings(e){
+ e.preventDefault();
+ ["whatsapp","email","instagram","facebook","tiktok","youtube","video","bankName","accountName","accountNumber","branch"].forEach(k=>db.settings[k]=document.getElementById("s_"+k).value.trim());
+ save();applyStoreSettings();go("settings");toast("Store settings saved.");
+}
+function applyStoreSettings(){
+ let s=db.settings,display=document.getElementById("videoDisplay");
+ if(s.video){
+  display.innerHTML=`<video autoplay muted loop playsinline controls src="${esc(s.video)}"></video>`;
+ }else{
+  display.innerHTML='<div><div class="brand">NAVORELL</div><p>YOUR BRAND FILM WILL APPEAR HERE</p></div>';
+ }
+ document.getElementById("contactEmail").textContent=s.email||"";
+ document.getElementById("socials").innerHTML=["instagram","facebook","tiktok","youtube"].filter(k=>s[k]).map(k=>`<a href="${esc(s[k])}" target="_blank" rel="noopener">${k.toUpperCase()}</a>`).join("");
+}
+function exitAdmin(){location.hash="";showStore()}
+function showStore(){
+ document.getElementById("adminRoot").classList.add("hidden");
+ document.getElementById("storefront").classList.remove("hidden");
+}
+function route(){
+ if(location.hash==="#owner"){ownerLoginPage()}
+ else{showStore()}
+}
+applyStoreSettings();renderStore();bagCount();
+window.addEventListener("hashchange",route);route();
+</script>
+</body>
+</html>
